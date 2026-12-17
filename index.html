@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ask Trevor – Try the demo</title>
+<style>
+:root{--bg:#F6F5F0;--ink:#16181D;--muted:#6B7280;--line:#E5E7EB;--qobi:#F6C343;--qobi-d:#E0AA1F;--qobi-s:#FFF8E1;--green:#16A34A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5}
+button{font:inherit;cursor:pointer}
+a{color:inherit}
+.demobar{background:#1A1A1A;color:#fff;font-size:13px;padding:8px 16px;text-align:center}.demobar b{color:var(--qobi)}
+header{max-width:1100px;margin:0 auto;padding:22px 24px;display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:800;font-size:22px;letter-spacing:.4px}.brand span{color:#E4572E}.brand small{font-size:12px;color:var(--muted);font-weight:600;margin-left:8px;letter-spacing:0}
+.hero{max-width:1100px;margin:0 auto;padding:30px 24px 10px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+h1{font-size:46px;line-height:1.08;font-weight:800;letter-spacing:-1px}
+h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--qobi) 62%)}
+.lead{font-size:19px;color:#3B3F47;margin:18px 0 26px;max-width:560px}
+.btn{height:52px;padding:0 22px;border-radius:12px;border:1px solid transparent;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn-p{background:var(--qobi);color:#1A1A1A}.btn-p:hover{background:var(--qobi-d)}
+.btn-g{background:#fff;border-color:var(--line)}.btn-g:hover{border-color:#c9ced6}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.phone{background:#1A1A1A;border-radius:28px;padding:14px;box-shadow:0 20px 50px rgba(0,0,0,.18)}
+.screen{background:#fff;border-radius:18px;padding:18px;min-height:340px}
+.mini{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;font-size:14px}
+.mini b{display:block}
+.row{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted)}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--qobi-s);color:#8A6A00}
+section{max-width:1100px;margin:0 auto;padding:44px 24px}
+h2{font-size:28px;font-weight:800;letter-spacing:-.4px;margin-bottom:8px}
+.sub{color:var(--muted)}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.role{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.role .ic{font-size:30px}
+.role ul{padding-left:18px;color:#3B3F47;font-size:15px;flex:1}
+.role li{margin:4px 0}
+/* tour */
+.tour{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;margin-top:22px}
+.dots{display:flex;gap:6px;margin-bottom:18px}.dots i{height:6px;flex:1;border-radius:99px;background:#ECECEC}.dots i.on{background:var(--qobi-d)}
+.slide{display:none;grid-template-columns:1fr 1fr;gap:28px;align-items:center}.slide.on{display:grid}
+.slide h3{font-size:26px;font-weight:800;letter-spacing:-.3px;margin:6px 0 10px}
+.slide p{color:#3B3F47}
+.num{font-size:13px;font-weight:800;color:#8A6A00;letter-spacing:.08em}
+.vis{background:var(--bg);border-radius:16px;padding:18px;min-height:220px}
+.tnav{display:flex;justify-content:space-between;margin-top:22px;gap:10px}
+.qline{display:flex;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:14px}
+.qline.hl{background:#FFF3C4}
+.cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cmp div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13px;text-align:center}
+.cmp div.best{border-color:var(--green);box-shadow:0 0 0 1px var(--green) inset}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+.fact{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.fact b{font-size:22px;display:block}
+footer{max-width:1100px;margin:0 auto;padding:30px 24px 50px;color:var(--muted);font-size:13px}
+@media (max-width:860px){
+ .hero{grid-template-columns:1fr}.phone{display:none}
+ h1{font-size:36px}
+ .roles{grid-template-columns:1fr}
+ .slide.on{grid-template-columns:1fr}
+ .facts{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="demobar"><b>DEMO</b> Everything here uses sample data. Nothing is saved, charged or sent, so click around freely.</div>
+<header><div class="brand">ASK TREVOR<span>.</span><small>Powered by Qobi</small></div><a class="btn btn-g" href="#tour" style="height:42px">Take the tour</a></header>
+
+<div class="hero">
+  <div>
+    <h1>Find a trusted tradesperson. Get a <em>proper quote</em> in minutes.</h1>
+    <p class="lead">Ask Trevor connects homeowners with vetted tradespeople. Tradespeople answer a few simple questions, and Qobi turns them into a fully priced, professional quote: labour, materials and quantities included.</p>
+    <div class="ctas">
+      <a class="btn btn-p" href="tradesperson.html">🧰 Try it as a tradesperson</a>
+      <a class="btn btn-g" href="customer.html">🏡 Try it as a customer</a>
+    </div>
+    <p class="sub" style="margin-top:12px;font-size:14px">Short on time? <a href="quote.html"><b>Jump straight to building a quote →</b></a></p>
+  </div>
+  <div class="phone"><div class="screen">
+    <div class="row"><b style="color:#16181D">Qobi Assistant</b><span class="pill">Painting</span></div>
+    <div class="mini"><b>How many m² of walls?</b><span class="sub">40 m²</span></div>
+    <div class="mini"><b>Which finish?</b><span class="sub">Matt · Acrylic · 2 coats · new plaster</span></div>
+    <div class="qline hl"><span>Paint walls: 2 coats</span><b>R 2 758,80</b></div>
+    <div class="qline"><span>Plaster primer</span><b>R 888,00</b></div>
+    <div class="qline"><span><b>Total incl. VAT</b></span><b>R 4 193,82</b></div>
+  </div></div>
+</div>
+
+<section>
+  <h2>Pick how you want to explore</h2>
+  <p class="sub">Each demo opens in your browser, on a laptop or a phone.</p>
+  <div class="roles">
+    <div class="role"><div class="ic">🧰</div><h3>Tradesperson</h3>
+      <ul><li>See new jobs, quoted jobs and won jobs</li><li>Build a priced quote with the Qobi Assistant: roofing, brickwork, tiling, plastering, ceilings, painting</li><li>Adjust your own labour rates</li><li>Preview the branded PDF and "send" it</li></ul>
+      <a class="btn btn-p" href="tradesperson.html">Open the tradesperson app</a></div>
+    <div class="role"><div class="ic">🏡</div><h3>Customer</h3>
+      <ul><li>Post a job in 4 easy steps</li><li>Follow each job with a progress bar</li><li>Compare 3 quotes side by side</li><li>Accept and book a start date</li></ul>
+      <a class="btn btn-p" href="customer.html">Open the customer app</a></div>
+    <div class="role"><div class="ic">📈</div><h3>Investors &amp; partners</h3>
+      <ul><li>A 2-minute guided tour of how it works</li><li>Where Qobi fits in</li><li>What's live and what's next</li></ul>
+      <a class="btn btn-g" href="#tour">Start the tour ↓</a></div>
+  </div>
+</section>
+
+<section id="tour">
+  <h2>The 2-minute tour</h2>
+  <p class="sub">Use the arrows, or jump into the live demo at any step.</p>
+  <div class="tour">
+    <div class="dots" id="dots"></div>
+
+    <div class="slide on">
+      <div><div class="num">1 · THE PROBLEM</div><h3>Getting work done at home is hard to trust, and quoting is slow.</h3>
+        <p>Homeowners struggle to find reliable tradespeople and to compare quotes fairly. Tradespeople lose evenings writing quotes by hand, often guessing quantities and forgetting items.</p></div>
+      <div class="vis"><div class="qline"><span>😕 "Three quotes, three formats…"</span></div><div class="qline"><span>⏱ Hours per quote, done at night</span></div><div class="qline"><span>❓ Missed materials, thin margins</span></div></div>
+    </div>
+
+    <div class="slide">
+      <div><div class="num">2 · CUSTOMERS POST A JOB</div><h3>A simple 4-step form.</h3>
+        <p>What needs doing, where, when, and photos. The job reaches vetted tradespeople nearby who do that kind of work.</p>
+        <a class="btn btn-g" href="customer.html" style="margin-top:14px">Try posting a job →</a></div>
+      <div class="vis"><div class="qline"><span>1 · What needs doing?</span><b>Roof replacement</b></div><div class="qline"><span>2 · Where?</span><b>Somerset West</b></div><div class="qline"><span>3 · When?</span><b>This month</b></div><div class="qline hl"><span>4 · Review &amp; post</span><b>✓</b></div></div>
+    </div>
+
+    <div class="slide">
+      <div><div class="num">3 · TRADESPEOPLE QUOTE WITH QOBI</div><h3>Answer a few questions. Qobi prices the rest.</h3>
+        <p>The Qobi Assistant asks one question at a time. Qobi works out the work items, materials and quantities from a professional catalogue. The tradesperson can adjust labour and prices, and the quote builds live in the middle of the screen.</p>
+        <a class="btn btn-p" href="quote.html" style="margin-top:14px">Build a quote yourself →</a></div>
+      <div class="vis"><div class="qline"><span>Roof covering: concrete tiles</span><b>R 28 280</b></div><div class="qline hl"><span>Ridge capping</span><b>R 1 926</b></div><div class="qline"><span>Gutters &amp; downpipes</span><b>R 3 992</b></div><div class="qline"><span>Labour ✎ adjustable</span><b>per line</b></div></div>
+    </div>
+
+    <div class="slide">
+      <div><div class="num">4 · A PROFESSIONAL PDF, SENT IN ONE TAP</div><h3>Branded, numbered and versioned.</h3>
+        <p>Every quote becomes a Qobi PDF with quote number, version, date and "valid until", emailed to the customer and shown in their app.</p></div>
+      <div class="vis"><div class="qline"><span><b>Summit Builders</b></span><span>Q-0042 · v1</span></div><div class="qline"><span>Valid until</span><b>14 days</b></div><div class="qline hl"><span>✓ Quote sent to Dorothy</span></div></div>
+    </div>
+
+    <div class="slide">
+      <div><div class="num">5 · COMPARE &amp; BOOK</div><h3>Quotes side by side, then book.</h3>
+        <p>Customers see quotes in the same format, with the lowest price and the best rated highlighted, and book a start date in one step.</p>
+        <a class="btn btn-g" href="customer.html" style="margin-top:14px">Compare quotes →</a></div>
+      <div class="vis"><div class="cmp"><div class="best">Cape Roofing Co.<br><b>R 112 400</b><br>Lowest price</div><div class="best">Summit Builders<br><b>R 127 805</b><br>Best rated ★4.9</div><div>Table Bay Roofs<br><b>R 168 900</b></div></div></div>
+    </div>
+
+    <div class="slide">
+      <div><div class="num">6 · WHAT'S NEXT</div><h3>Built, tested, and growing.</h3>
+        <p>Working today on our test system: guided quoting for 8 trades, labour editing, branded PDFs, and the new apps for tradespeople and customers. Coming next: online deposits, real-world price lists, and more trades.</p>
+        <a class="btn btn-p" href="tradesperson.html" style="margin-top:14px">Explore the full demo →</a></div>
+      <div class="vis"><div class="qline"><span>✅ Guided quoting (8 trades)</span></div><div class="qline"><span>✅ Branded PDF quotes</span></div><div class="qline"><span>✅ New tradesperson &amp; customer apps</span></div><div class="qline hl"><span>🔜 Online deposits · real price lists</span></div></div>
+    </div>
+
+    <div class="tnav"><button class="btn btn-g" id="prev" onclick="go(-1)">← Back</button><button class="btn btn-p" id="next" onclick="go(1)">Next →</button></div>
+  </div>
+</section>
+
+<footer>Ask Trevor · Powered by Qobi · This is a demo with sample data and sample prices. Questions? Ask the person who sent you this link.</footer>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];let cur=0;
+const dots=document.getElementById('dots');dots.innerHTML=slides.map(()=>'<i></i>').join('');
+function show(){slides.forEach((s,i)=>s.classList.toggle('on',i===cur));[...dots.children].forEach((d,i)=>d.classList.toggle('on',i<=cur));
+ document.getElementById('prev').style.visibility=cur?'visible':'hidden';
+ const n=document.getElementById('next');n.textContent=cur===slides.length-1?'Start again ↺':'Next →';}
+function go(d){cur=cur+d;if(cur>=slides.length)cur=0;if(cur<0)cur=0;show();}
+show();
+</script>
+</body>
+</html>
